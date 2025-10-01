@@ -2,6 +2,21 @@
 
 Hệ thống object detection cho cuộc thi AI Contest PTITHCM.
 
+## 🚀 Hướng dẫn nhanh
+
+```bash
+# 1. Cài đặt dependencies
+pip install -r requirements.txt
+
+# 2. Extract frames từ video (BẮT BUỘC)
+python extract_frames.py --all --interval 2
+
+# 3. Chạy object detection
+python main.py --questions 1 2 --videos File_1 File_6 --team N1
+```
+
+**📁 Kết quả:** File JSON trong thư mục `output/`
+
 ## 🏗️ Cấu trúc Project
 
 ```
@@ -35,66 +50,66 @@ object_detection/
 pip install -r requirements.txt
 ```
 
-### 2. Extract frames từ video (nếu cần)
+### 2. Extract frames từ video (BẮT BUỘC)
+
+**⚠️ QUAN TRỌNG**: Trước khi chạy object detection, bạn PHẢI extract frames từ video trước!
 
 ```bash
-# Xem danh sách video có sẵn
-python extract_frames.py
+# 🔍 Xem thông tin tất cả video (khuyến nghị chạy trước)
+python extract_frames.py --info --all
 
-# Xem thông tin video
+# 📹 Xem thông tin video cụ thể
 python extract_frames.py --video Video_vong_loai/File_1.mp4 --info
 
-# Extract frames từ video cụ thể
+# 🎯 Extract frames từ video cụ thể
 python extract_frames.py --video Video_vong_loai/File_1.mp4
 
-# Extract tất cả video
+# 🚀 Extract tất cả video (khuyến nghị)
 python extract_frames.py --all
 
-# Extract với interval (lấy mỗi 5 frame)
-python extract_frames.py --video Video_vong_loai/File_1.mp4 --interval 5
+# ⚡ Extract với interval (lấy mỗi 2 frame - nhanh hơn)
+python extract_frames.py --all --interval 2
+
+# 📊 Extract với interval cao (lấy mỗi 5 frame - rất nhanh)
+python extract_frames.py --all --interval 5
 ```
+
+**📝 Lưu ý:**
+- **Interval 1**: Lấy tất cả frames (chất lượng cao nhất, chậm nhất)
+- **Interval 2**: Lấy mỗi 2 frame (cân bằng tốc độ/chất lượng) ⭐ **Khuyến nghị**
+- **Interval 5**: Lấy mỗi 5 frame (nhanh nhất, có thể bỏ sót)
+
+**💾 Kết quả:**
+- Frames được lưu trong `frames_output/File_X/frame_XXXXXX.jpg`
+- Mỗi video sẽ có thư mục riêng
 
 ### 3. Chạy object detection
 
 ```bash
-# Chạy mặc định (câu hỏi 1 + File_1)
-python src/main.py
+# 🎯 Chạy mặc định (câu hỏi 1 + File_1)
+python main.py
 
-# Hoặc chỉ định rõ
-python src/main.py --question 1 --video File_1 --team N1
+# 📋 Chỉ định rõ câu hỏi và video
+python main.py --question 1 --video File_1 --team N1
+
+# 🚀 Chạy nhiều câu hỏi cùng lúc
+python main.py --questions 1 2 --videos File_1 File_6 --team N1
+
+# 🌟 Chạy tất cả câu hỏi với tất cả video
+python main.py --all-questions --all-videos --team N1
+
+# ⚡ Chạy câu hỏi cụ thể với tất cả video
+python main.py --question 1 --all-videos --team N1
 ```
 
-### 4. Chạy với tất cả videos
-
-```bash
-python src/main.py --question 1 --all-videos --team N1
-```
-
-### 5. Enhanced Detection (Khuyến nghị)
-
-```bash
-# Chạy enhanced detection (cải thiện 11%+ accuracy)
-python src/main_enhanced.py
-
-# So sánh normal vs enhanced
-python src/main_enhanced.py --compare
-
-# Chạy enhanced với tất cả videos
-python src/main_enhanced.py --all-videos --team N1
-```
-
-### 6. Visualization
-
-```bash
-# Xem detection real-time trên video
-python visualize_detection.py --video Video_vong_loai/File_1.mp4
-
-# Xem detection trên frame cụ thể
-python visualize_detection.py --frame frames_output/File_1/frame_000000.jpg
-
-# Test enhanced vs normal detection
-python test_enhanced_detection.py --video Video_vong_loai/File_1.mp4
-```
+**📝 Các options:**
+- `--question N`: Chạy câu hỏi N (1-8)
+- `--questions N M`: Chạy nhiều câu hỏi
+- `--video File_X`: Chạy video cụ thể
+- `--videos File_X File_Y`: Chạy nhiều video
+- `--all-questions`: Chạy tất cả 8 câu hỏi
+- `--all-videos`: Chạy tất cả 11 video
+- `--team CODE`: Mã đội (mặc định: N1)
 
 ## 📋 Danh sách câu hỏi
 
