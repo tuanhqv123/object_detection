@@ -1,0 +1,7 @@
+# AI Contest Object Detection Requirements
+
+# Core dependencies (chỉ những gì thực sự cần thiết)
+opencv-python>=4.8.0
+numpy>=1.24.0
+ultralytics>=8.0.0
+tqdm>=4.65.0
